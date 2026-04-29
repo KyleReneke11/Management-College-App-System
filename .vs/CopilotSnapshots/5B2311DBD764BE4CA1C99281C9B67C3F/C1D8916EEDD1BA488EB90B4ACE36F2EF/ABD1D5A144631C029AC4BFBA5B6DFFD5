@@ -1,0 +1,111 @@
+﻿using System;
+using System.Data;
+using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+
+namespace LIB_Management_System
+{
+    public partial class ModulesForm : Form
+    {
+
+        public ModulesForm()
+        {
+            InitializeComponent();
+        }
+
+        private void btnView_Click(object sender, EventArgs e)
+        {
+            LoadModules();
+        }
+
+        private void LoadModules()
+        {
+            using (SqlConnection con = new SqlConnection(DatabaseConfig.ConnectionString))
+            {
+                string query = "SELECT * FROM Module";
+                SqlDataAdapter da = new SqlDataAdapter(query, con);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dgvModules.DataSource = dt;
+            }
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(DatabaseConfig.ConnectionString))
+            {
+                string query = "INSERT INTO Module (ModuleID, ModuleName, Credits, CourseName) VALUES (@id, @name, @credits, @course)";
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@id", txtModuleID.Text);
+                cmd.Parameters.AddWithValue("@name", txtModuleName.Text);
+                cmd.Parameters.AddWithValue("@credits", txtCredits.Text);
+                cmd.Parameters.AddWithValue("@course", txtCourseName.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Module Added");
+                LoadModules();
+            }
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(DatabaseConfig.ConnectionString))
+            {
+                string query = @"UPDATE Module 
+                                 SET ModuleName=@name, 
+                                     Credits=@credits, 
+                                     CourseName=@course 
+                                 WHERE ModuleID=@id";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@name", txtModuleName.Text);
+                cmd.Parameters.AddWithValue("@credits", txtCredits.Text);
+                cmd.Parameters.AddWithValue("@course", txtCourseName.Text);
+                cmd.Parameters.AddWithValue("@id", txtModuleID.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Module Updated");
+                LoadModules();
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(DatabaseConfig.ConnectionString))
+            {
+                string query = "DELETE FROM Module WHERE ModuleID=@id";
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@id", txtModuleID.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Module Deleted");
+                LoadModules();
+            }
+        }
+
+        private void dgvModules_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow row = dgvModules.Rows[e.RowIndex];
+
+                txtModuleID.Text = row.Cells["ModuleID"].Value.ToString();
+                txtModuleName.Text = row.Cells["ModuleName"].Value.ToString();
+                txtCredits.Text = row.Cells["Credits"].Value.ToString();
+                txtCourseName.Text = row.Cells["CourseName"].Value.ToString();
+            }
+        }
+    }
+}

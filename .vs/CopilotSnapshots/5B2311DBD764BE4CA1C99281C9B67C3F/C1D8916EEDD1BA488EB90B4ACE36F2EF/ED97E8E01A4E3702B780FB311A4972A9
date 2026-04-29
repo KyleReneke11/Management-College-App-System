@@ -1,0 +1,115 @@
+﻿using System;
+using System.Data;
+using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+
+namespace LIB_Management_System
+{
+    public partial class LecturersForm : Form
+    {
+
+        public LecturersForm()
+        {
+            InitializeComponent();
+        }
+
+        private void btnView_Click(object sender, EventArgs e)
+        {
+            LoadLecturers();
+        }
+
+        private void LoadLecturers()
+        {
+            using (SqlConnection con = new SqlConnection(DatabaseConfig.ConnectionString))
+            {
+                string query = "SELECT * FROM Lecturer";
+                SqlDataAdapter da = new SqlDataAdapter(query, con);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dgvLecturers.DataSource = dt;
+            }
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(DatabaseConfig.ConnectionString))
+            {
+                string query = "INSERT INTO Lecturer (LecturerID, FirstName, LastName, Salary, DepartmentName) VALUES (@id, @fname, @lname, @salary, @department)";
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@id", txtLecturerID.Text);
+                cmd.Parameters.AddWithValue("@fname", txtFirstName.Text);
+                cmd.Parameters.AddWithValue("@lname", txtLastName.Text);
+                cmd.Parameters.AddWithValue("@salary", txtSalary.Text);
+                cmd.Parameters.AddWithValue("@department", txtDepartmentName.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Lecturer Added");
+                LoadLecturers();
+            }
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(DatabaseConfig.ConnectionString))
+            {
+                string query = @"UPDATE Lecturer 
+                                 SET FirstName=@fname, 
+                                     LastName=@lname, 
+                                     Salary=@salary, 
+                                     DepartmentName=@department 
+                                 WHERE LecturerID=@id";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@fname", txtFirstName.Text);
+                cmd.Parameters.AddWithValue("@lname", txtLastName.Text);
+                cmd.Parameters.AddWithValue("@salary", txtSalary.Text);
+                cmd.Parameters.AddWithValue("@department", txtDepartmentName.Text);
+                cmd.Parameters.AddWithValue("@id", txtLecturerID.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Lecturer Updated");
+                LoadLecturers();
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = "DELETE FROM Lecturer WHERE LecturerID=@id";
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@id", txtLecturerID.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Lecturer Deleted");
+                LoadLecturers();
+            }
+        }
+
+        private void dgvLecturers_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow row = dgvLecturers.Rows[e.RowIndex];
+
+                txtLecturerID.Text = row.Cells["LecturerID"].Value.ToString();
+                txtFirstName.Text = row.Cells["FirstName"].Value.ToString();
+                txtLastName.Text = row.Cells["LastName"].Value.ToString();
+                txtSalary.Text = row.Cells["Salary"].Value.ToString();
+                txtDepartmentName.Text = row.Cells["DepartmentName"].Value.ToString();
+            }
+        }
+    }
+}

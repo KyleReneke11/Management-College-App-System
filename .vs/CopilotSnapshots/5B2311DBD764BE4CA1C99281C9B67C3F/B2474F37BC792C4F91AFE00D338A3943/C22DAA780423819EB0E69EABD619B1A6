@@ -1,0 +1,142 @@
+﻿namespace LIB_Management_System
+{
+    partial class LoginForm
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            lblTitle = new Label();
+            lblUsername = new Label();
+            lblPassword = new Label();
+            txtUsername = new TextBox();
+            txtPassword = new TextBox();
+            btnLogin = new Button();
+            btnExit = new Button();
+            SuspendLayout();
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Segoe UI", 19.875F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblTitle.Location = new Point(261, 80);
+            lblTitle.Margin = new Padding(6, 0, 6, 0);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(167, 71);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Login";
+            lblTitle.ForeColor = ColorScheme.PrimaryColor;
+            // 
+            // lblUsername
+            // 
+            lblUsername.AutoSize = true;
+            lblUsername.Font = new Font("Segoe UI", 10F);
+            lblUsername.Location = new Point(93, 213);
+            lblUsername.Margin = new Padding(6, 0, 6, 0);
+            lblUsername.Name = "lblUsername";
+            lblUsername.Size = new Size(142, 37);
+            lblUsername.TabIndex = 1;
+            lblUsername.Text = "Username:";
+            // 
+            // lblPassword
+            // 
+            lblPassword.AutoSize = true;
+            lblPassword.Font = new Font("Segoe UI", 10F);
+            lblPassword.Location = new Point(93, 341);
+            lblPassword.Margin = new Padding(6, 0, 6, 0);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(134, 37);
+            lblPassword.TabIndex = 2;
+            lblPassword.Text = "Password:";
+            // 
+            // txtUsername
+            // 
+            txtUsername.Font = new Font("Segoe UI", 10F);
+            txtUsername.Location = new Point(93, 267);
+            txtUsername.Margin = new Padding(6, 6, 6, 6);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(517, 43);
+            txtUsername.TabIndex = 3;
+            // 
+            // txtPassword
+            // 
+            txtPassword.Font = new Font("Segoe UI", 10F);
+            txtPassword.Location = new Point(93, 395);
+            txtPassword.Margin = new Padding(6, 6, 6, 6);
+            txtPassword.Name = "txtPassword";
+            txtPassword.PasswordChar = '*';
+            txtPassword.Size = new Size(517, 43);
+            txtPassword.TabIndex = 4;
+            txtPassword.KeyPress += txtPassword_KeyPress;
+            // 
+            // btnLogin
+            // 
+            btnLogin.BackColor = Color.FromArgb(0, 120, 215);
+            btnLogin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnLogin.ForeColor = Color.White;
+            btnLogin.Location = new Point(242, 474);
+            btnLogin.Margin = new Padding(6, 6, 6, 6);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(186, 75);
+            btnLogin.TabIndex = 5;
+            btnLogin.Text = "Login";
+            btnLogin.UseVisualStyleBackColor = false;
+            btnLogin.Click += btnLogin_Click;
+            // 
+            // btnExit
+            // 
+            btnExit.BackColor = Color.FromArgb(192, 0, 0);
+            btnExit.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnExit.ForeColor = Color.White;
+            btnExit.Location = new Point(242, 561);
+            btnExit.Margin = new Padding(6, 6, 6, 6);
+            btnExit.Name = "btnExit";
+            btnExit.Size = new Size(186, 75);
+            btnExit.TabIndex = 6;
+            btnExit.Text = "Exit";
+            btnExit.UseVisualStyleBackColor = false;
+            btnExit.Click += btnExit_Click;
+            // 
+            // LoginForm
+            // 
+            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.WhiteSmoke;
+            ClientSize = new Size(743, 769);
+            Controls.Add(btnExit);
+            Controls.Add(btnLogin);
+            Controls.Add(txtPassword);
+            Controls.Add(txtUsername);
+            Controls.Add(lblPassword);
+            Controls.Add(lblUsername);
+            Controls.Add(lblTitle);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            Margin = new Padding(6, 6, 6, 6);
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "LoginForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "LIB Management System - Login";
+            FormClosing += LoginForm_FormClosing;
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        private Label lblTitle;
+        private Label lblUsername;
+        private Label lblPassword;
+        public TextBox txtUsername;
+        public TextBox txtPassword;
+        private Button btnLogin;
+        private Button btnExit;
+    }
+}

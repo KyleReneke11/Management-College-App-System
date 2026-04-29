@@ -1,0 +1,113 @@
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace LIB_Management_System
+{
+    public static class FormStyling
+    {
+        public static void StyleButton(Button button, bool isPrimary = true)
+        {
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.Font = new Font("Segoe UI", 10F, FontStyle.Medium);
+            button.Cursor = Cursors.Hand;
+            button.Padding = new Padding(10, 5, 10, 5);
+
+            if (isPrimary)
+            {
+                button.BackColor = ColorScheme.PrimaryColor;
+                button.ForeColor = ColorScheme.WhiteColor;
+                button.FlatAppearance.MouseOverBackColor = ColorScheme.PrimaryDark;
+                button.FlatAppearance.MouseDownBackColor = ColorScheme.PrimaryDark;
+            }
+            else
+            {
+                button.BackColor = ColorScheme.BackgroundColor;
+                button.ForeColor = ColorScheme.TextColor;
+                button.FlatAppearance.BorderSize = 1;
+                button.FlatAppearance.BorderColor = ColorScheme.BorderColor;
+                button.FlatAppearance.MouseOverBackColor = ColorScheme.PrimaryLight;
+            }
+        }
+
+        public static void StyleDangerButton(Button button)
+        {
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.Font = new Font("Segoe UI", 10F, FontStyle.Medium);
+            button.BackColor = ColorScheme.DangerColor;
+            button.ForeColor = ColorScheme.WhiteColor;
+            button.Cursor = Cursors.Hand;
+            button.FlatAppearance.MouseOverBackColor = Color.FromArgb(220, 50, 40);
+        }
+
+        public static void StyleSuccessButton(Button button)
+        {
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.Font = new Font("Segoe UI", 10F, FontStyle.Medium);
+            button.BackColor = ColorScheme.SuccessColor;
+            button.ForeColor = ColorScheme.WhiteColor;
+            button.Cursor = Cursors.Hand;
+            button.FlatAppearance.MouseOverBackColor = Color.FromArgb(56, 155, 60);
+        }
+
+        public static void StyleTextBox(TextBox textBox)
+        {
+            textBox.Font = new Font("Segoe UI", 10F);
+            textBox.BackColor = ColorScheme.WhiteColor;
+            textBox.ForeColor = ColorScheme.TextColor;
+            textBox.BorderStyle = BorderStyle.FixedSingle;
+        }
+
+        public static void StyleLabel(Label label, bool isTitle = false)
+        {
+            label.ForeColor = ColorScheme.TextColor;
+            if (isTitle)
+            {
+                label.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            }
+            else
+            {
+                label.Font = new Font("Segoe UI", 10F);
+            }
+        }
+
+        public static void StyleDataGridView(DataGridView dgv)
+        {
+            dgv.BackgroundColor = ColorScheme.WhiteColor;
+            dgv.BorderStyle = BorderStyle.None;
+            dgv.AlternatingRowsDefaultCellStyle.BackColor = ColorScheme.PrimaryLight;
+            dgv.DefaultCellStyle.BackColor = ColorScheme.WhiteColor;
+            dgv.DefaultCellStyle.ForeColor = ColorScheme.TextColor;
+            dgv.DefaultCellStyle.SelectionBackColor = ColorScheme.PrimaryColor;
+            dgv.DefaultCellStyle.SelectionForeColor = ColorScheme.WhiteColor;
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = ColorScheme.PrimaryColor;
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = ColorScheme.WhiteColor;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dgv.EnableHeadersVisualStyles = false;
+            dgv.RowHeadersWidth = 50;
+            dgv.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dgv.ColumnHeadersHeight = 35;
+        }
+
+        public static void StylePanel(Panel panel, bool isHeader = false)
+        {
+            if (isHeader)
+            {
+                panel.BackColor = ColorScheme.PrimaryColor;
+            }
+            else
+            {
+                panel.BackColor = ColorScheme.BackgroundColor;
+            }
+        }
+
+        public static void StyleForm(Form form)
+        {
+            form.BackColor = ColorScheme.BackgroundColor;
+            form.Font = new Font("Segoe UI", 9F);
+        }
+    }
+}

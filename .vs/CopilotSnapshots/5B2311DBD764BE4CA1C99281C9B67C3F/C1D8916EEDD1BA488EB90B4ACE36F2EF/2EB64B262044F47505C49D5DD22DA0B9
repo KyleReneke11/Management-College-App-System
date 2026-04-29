@@ -1,0 +1,120 @@
+﻿using System;
+using System.Data;
+using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+
+namespace LIB_Management_System
+{
+    public partial class StudentsForm : Form
+    {
+
+        public StudentsForm()
+        {
+            InitializeComponent();
+        }
+
+        // VIEW
+        private void btnView_Click(object sender, EventArgs e)
+        {
+            LoadStudents();
+        }
+
+        private void LoadStudents()
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = "SELECT * FROM Student";
+                SqlDataAdapter da = new SqlDataAdapter(query, con);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dgvStudents.DataSource = dt;
+            }
+        }
+
+        // ADD
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = "INSERT INTO Student (StudentID, FirstName, LastName, Age, CourseName) VALUES (@id, @fname, @lname, @age, @course)";
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@id", txtStudentID.Text);
+                cmd.Parameters.AddWithValue("@fname", txtFirstName.Text);
+                cmd.Parameters.AddWithValue("@lname", txtLastName.Text);
+                cmd.Parameters.AddWithValue("@age", txtAge.Text);
+                cmd.Parameters.AddWithValue("@course", txtCourseName.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Student Added");
+                LoadStudents();
+            }
+        }
+
+        // UPDATE
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = @"UPDATE Student 
+                                 SET FirstName=@fname, 
+                                     LastName=@lname, 
+                                     Age=@age, 
+                                     CourseName=@course 
+                                 WHERE StudentID=@id";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@fname", txtFirstName.Text);
+                cmd.Parameters.AddWithValue("@lname", txtLastName.Text);
+                cmd.Parameters.AddWithValue("@age", txtAge.Text);
+                cmd.Parameters.AddWithValue("@course", txtCourseName.Text);
+                cmd.Parameters.AddWithValue("@id", txtStudentID.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Student Updated");
+                LoadStudents();
+            }
+        }
+
+        // DELETE
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = "DELETE FROM Student WHERE StudentID=@id";
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@id", txtStudentID.Text);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+
+                MessageBox.Show("Student Deleted");
+                LoadStudents();
+            }
+        }
+
+        // CLICK ROW
+        private void dgvStudents_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow row = dgvStudents.Rows[e.RowIndex];
+
+                txtStudentID.Text = row.Cells["StudentID"].Value.ToString();
+                txtFirstName.Text = row.Cells["FirstName"].Value.ToString();
+                txtLastName.Text = row.Cells["LastName"].Value.ToString();
+                txtAge.Text = row.Cells["Age"].Value.ToString();
+                txtCourseName.Text = row.Cells["CourseName"].Value.ToString();
+            }
+        }
+    }
+}

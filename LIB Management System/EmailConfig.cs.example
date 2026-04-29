@@ -1,0 +1,103 @@
+namespace LIB_Management_System
+{
+    public static class EmailConfig
+    {
+        // Gmail SMTP Settings
+        public static string SmtpServer = "smtp.gmail.com";
+        public static int SmtpPort = 587;
+        public static string SenderEmail = "your-email@gmail.com";
+
+        // ⚠️ IMPORTANT: Use App Password, not your Gmail password
+        // Get App Password from: https://myaccount.google.com/apppasswords
+        // REPLACE THIS with your actual 16-character app password
+        public static string SenderPassword = "YOUR_APP_PASSWORD_HERE";
+
+        // Email settings
+        public static string SystemName = "LIB Management System";
+        public static bool EnableSSL = true;
+        public static int TimeoutSeconds = 10;
+
+        // Email Templates
+        public static class Templates
+        {
+            public static string StudentWelcomeSubject = "Welcome to LIB Management System";
+            public static string StudentWelcomeBody = @"
+Dear {0},
+
+Welcome to the LIB Management System!
+
+Your account has been successfully created.
+
+Student ID: {1}
+Email: {2}
+
+Please login to the system with your credentials.
+
+If you have any questions, please contact the administration.
+
+Best regards,
+LIB Management System
+            ";
+
+            public static string CourseNotificationSubject = "New Course Available: {0}";
+            public static string CourseNotificationBody = @"
+Dear Student,
+
+A new course has been added to the system!
+
+Course: {0}
+Lecturer: {1}
+Duration: {2}
+
+Please login to the system to view more details and enroll if needed.
+
+Best regards,
+LIB Management System
+            ";
+
+            public static string LecturerWelcomeSubject = "You've been assigned as a Lecturer";
+            public static string LecturerWelcomeBody = @"
+Dear {0},
+
+Welcome! You have been added to the LIB Management System as a Lecturer.
+
+Lecturer ID: {1}
+Email: {2}
+
+Please login to the system with your credentials.
+
+Best regards,
+LIB Management System
+            ";
+
+            public static string DepartmentNotificationSubject = "New Department: {0}";
+            public static string DepartmentNotificationBody = @"
+Dear User,
+
+A new department has been created in the system.
+
+Department: {0}
+Building: {1}
+
+Best regards,
+LIB Management System
+            ";
+
+            public static string ModuleNotificationSubject = "New Module Available: {0}";
+            public static string ModuleNotificationBody = @"
+Dear Student,
+
+A new module has been added to the system!
+
+Module: {0}
+Credits: {1}
+Course: {2}
+
+Please login to view more details.
+
+Best regards,
+LIB Management System
+            ";
+        }
+    }
+}

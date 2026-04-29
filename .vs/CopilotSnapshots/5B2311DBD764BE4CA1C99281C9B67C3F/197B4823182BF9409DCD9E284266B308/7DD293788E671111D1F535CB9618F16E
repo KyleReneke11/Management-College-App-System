@@ -1,0 +1,46 @@
+﻿using System;
+using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+
+namespace LIB_Management_System
+{
+    public partial class Form1 : Form
+    {
+        private string connectionString = @"Data Source=10.0.0.108,1433;Database=CollegeDB;User Id=sa;Password=Greg147ren!;TrustServerCertificate=True;";
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void cardDepartments_Click(object sender, EventArgs e)
+        {
+            DepartmentsForm form = new DepartmentsForm();
+            form.Show();
+        }
+
+        private void cardCourses_Click(object sender, EventArgs e)
+        {
+            CoursesForm form = new CoursesForm();
+            form.Show();
+        }
+
+        private void cardStudents_Click(object sender, EventArgs e)
+        {
+            StudentsForm form = new StudentsForm();
+            form.Show();
+        }
+
+        private void cardModules_Click(object sender, EventArgs e)
+        {
+            ModulesForm form = new ModulesForm();
+            form.Show();
+        }
+
+        private void cardLecturers_Click(object sender, EventArgs e)
+        {
+            LecturersForm form = new LecturersForm();
+            form.Show();
+        }
+    }
+}

@@ -1,0 +1,29 @@
+﻿using System.Drawing;
+
+namespace LIB_Management_System
+{
+    public static class ColorScheme
+    {
+        // Primary Colors
+        public static Color PrimaryColor = Color.FromArgb(0, 102, 204);      // Professional Blue
+        public static Color PrimaryDark = Color.FromArgb(0, 80, 160);        // Darker Blue
+        public static Color PrimaryLight = Color.FromArgb(230, 242, 255);    // Light Blue
+
+        // Secondary Colors
+        public static Color AccentColor = Color.FromArgb(255, 140, 0);       // Orange for highlights
+        public static Color SuccessColor = Color.FromArgb(76, 175, 80);      // Green for success
+        public static Color DangerColor = Color.FromArgb(244, 67, 54);       // Red for danger
+        public static Color WarningColor = Color.FromArgb(255, 193, 7);      // Yellow for warning
+
+        // Neutral Colors
+        public static Color BackgroundColor = Color.FromArgb(245, 245, 245); // Light Gray
+        public static Color TextColor = Color.FromArgb(33, 33, 33);          // Dark Gray/Black
+        public static Color TextLight = Color.FromArgb(117, 117, 117);       // Medium Gray
+        public static Color BorderColor = Color.FromArgb(189, 189, 189);     // Light Border
+        public static Color WhiteColor = Color.White;
+
+        // Status Colors
+        public static Color ConnectedColor = Color.FromArgb(76, 175, 80);    // Green
+        public static Color DisconnectedColor = Color.FromArgb(244, 67, 54); // Red
+    }
+}

@@ -1,0 +1,70 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options
+.vs/
+.vscode/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+*.sln.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database and sensitive files
+*.mdf
+*.ldf
+*.ndf
+appsettings.json
+appsettings.*.json
+
+# IMPORTANT: Exclude EmailConfig.cs with sensitive credentials
+EmailConfig.cs
+
+# Package manager
+packages/
+.nuget/
+
+# Test Results
+TestResults/
+
+# NuGet Packages
+*.nupkg
+*.snupkg
+
+# Node modules (if used)
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# IDE specific
+.idea/
+.vscode/
